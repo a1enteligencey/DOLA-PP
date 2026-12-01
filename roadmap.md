@@ -1,9 +1,8 @@
 # Independent AI Studio
 - [x] Inspect the complete reference source and license.
-- [ ] Build standalone studio, model catalog, editing and generation workflows.
-- [ ] Implement independent login and owner-scoped generation/workflow persistence.
-- [ ] Preserve MuAPI generation, uploads, history, and export.
-- [ ] Verify real provider requests (blocked until MuAPI connection).
-- [ ] Preserve additional provider-backed studios and external API compatibility.
-- [ ] Verify local GPU support (requires external GPU host).
-- [ ] Deliver API/database/deployment documentation and honest test report.
+- [ ] Build complete UI-only standalone dashboard and every supported studio.
+- [ ] Implement model selection, validated prompt/settings, local draft workflows, uploads and asset management.
+- [ ] Include only source-supported management screens; omit invented admin/user/project systems.
+- [ ] Test every route, controls, dialogs, upload and responsive layouts.
+- [ ] Document source coverage and explicitly deferred AI engines; no external provider, GPU or payment work.
+- [x] Stop provider connection and infrastructure work per updated dashboard-only brief.
