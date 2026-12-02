@@ -10,33 +10,180 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppsRouteImport } from './routes/apps'
+import { Route as AssetsRouteImport } from './routes/assets'
+import { Route as ConnectionsRouteImport } from './routes/connections'
+import { Route as CoverageRouteImport } from './routes/coverage'
+import { Route as HistoryRouteImport } from './routes/history'
+import { Route as ModelsRouteImport } from './routes/models'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as ToolsRouteImport } from './routes/tools'
+import { Route as UploadsRouteImport } from './routes/uploads'
+import { Route as WorkflowsRouteImport } from './routes/workflows'
+import { Route as StudioToolRouteImport } from './routes/studio.$tool'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppsRoute = AppsRouteImport.update({
+  id: '/apps',
+  path: '/apps',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssetsRoute = AssetsRouteImport.update({
+  id: '/assets',
+  path: '/assets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConnectionsRoute = ConnectionsRouteImport.update({
+  id: '/connections',
+  path: '/connections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoverageRoute = CoverageRouteImport.update({
+  id: '/coverage',
+  path: '/coverage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ModelsRoute = ModelsRouteImport.update({
+  id: '/models',
+  path: '/models',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsRoute = ToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UploadsRoute = UploadsRouteImport.update({
+  id: '/uploads',
+  path: '/uploads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkflowsRoute = WorkflowsRouteImport.update({
+  id: '/workflows',
+  path: '/workflows',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudioToolRoute = StudioToolRouteImport.update({
+  id: '/studio/$tool',
+  path: '/studio/$tool',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/apps': typeof AppsRoute
+  '/assets': typeof AssetsRoute
+  '/connections': typeof ConnectionsRoute
+  '/coverage': typeof CoverageRoute
+  '/history': typeof HistoryRoute
+  '/models': typeof ModelsRoute
+  '/settings': typeof SettingsRoute
+  '/tools': typeof ToolsRoute
+  '/uploads': typeof UploadsRoute
+  '/workflows': typeof WorkflowsRoute
+  '/studio/$tool': typeof StudioToolRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/apps': typeof AppsRoute
+  '/assets': typeof AssetsRoute
+  '/connections': typeof ConnectionsRoute
+  '/coverage': typeof CoverageRoute
+  '/history': typeof HistoryRoute
+  '/models': typeof ModelsRoute
+  '/settings': typeof SettingsRoute
+  '/tools': typeof ToolsRoute
+  '/uploads': typeof UploadsRoute
+  '/workflows': typeof WorkflowsRoute
+  '/studio/$tool': typeof StudioToolRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/apps': typeof AppsRoute
+  '/assets': typeof AssetsRoute
+  '/connections': typeof ConnectionsRoute
+  '/coverage': typeof CoverageRoute
+  '/history': typeof HistoryRoute
+  '/models': typeof ModelsRoute
+  '/settings': typeof SettingsRoute
+  '/tools': typeof ToolsRoute
+  '/uploads': typeof UploadsRoute
+  '/workflows': typeof WorkflowsRoute
+  '/studio/$tool': typeof StudioToolRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/apps'
+    | '/assets'
+    | '/connections'
+    | '/coverage'
+    | '/history'
+    | '/models'
+    | '/settings'
+    | '/tools'
+    | '/uploads'
+    | '/workflows'
+    | '/studio/$tool'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/apps'
+    | '/assets'
+    | '/connections'
+    | '/coverage'
+    | '/history'
+    | '/models'
+    | '/settings'
+    | '/tools'
+    | '/uploads'
+    | '/workflows'
+    | '/studio/$tool'
+  id:
+    | '__root__'
+    | '/'
+    | '/apps'
+    | '/assets'
+    | '/connections'
+    | '/coverage'
+    | '/history'
+    | '/models'
+    | '/settings'
+    | '/tools'
+    | '/uploads'
+    | '/workflows'
+    | '/studio/$tool'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppsRoute: typeof AppsRoute
+  AssetsRoute: typeof AssetsRoute
+  ConnectionsRoute: typeof ConnectionsRoute
+  CoverageRoute: typeof CoverageRoute
+  HistoryRoute: typeof HistoryRoute
+  ModelsRoute: typeof ModelsRoute
+  SettingsRoute: typeof SettingsRoute
+  ToolsRoute: typeof ToolsRoute
+  UploadsRoute: typeof UploadsRoute
+  WorkflowsRoute: typeof WorkflowsRoute
+  StudioToolRoute: typeof StudioToolRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +195,99 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/apps': {
+      id: '/apps'
+      path: '/apps'
+      fullPath: '/apps'
+      preLoaderRoute: typeof AppsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assets': {
+      id: '/assets'
+      path: '/assets'
+      fullPath: '/assets'
+      preLoaderRoute: typeof AssetsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/connections': {
+      id: '/connections'
+      path: '/connections'
+      fullPath: '/connections'
+      preLoaderRoute: typeof ConnectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/coverage': {
+      id: '/coverage'
+      path: '/coverage'
+      fullPath: '/coverage'
+      preLoaderRoute: typeof CoverageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/models': {
+      id: '/models'
+      path: '/models'
+      fullPath: '/models'
+      preLoaderRoute: typeof ModelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools': {
+      id: '/tools'
+      path: '/tools'
+      fullPath: '/tools'
+      preLoaderRoute: typeof ToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/uploads': {
+      id: '/uploads'
+      path: '/uploads'
+      fullPath: '/uploads'
+      preLoaderRoute: typeof UploadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/workflows': {
+      id: '/workflows'
+      path: '/workflows'
+      fullPath: '/workflows'
+      preLoaderRoute: typeof WorkflowsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/studio/$tool': {
+      id: '/studio/$tool'
+      path: '/studio/$tool'
+      fullPath: '/studio/$tool'
+      preLoaderRoute: typeof StudioToolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppsRoute: AppsRoute,
+  AssetsRoute: AssetsRoute,
+  ConnectionsRoute: ConnectionsRoute,
+  CoverageRoute: CoverageRoute,
+  HistoryRoute: HistoryRoute,
+  ModelsRoute: ModelsRoute,
+  SettingsRoute: SettingsRoute,
+  ToolsRoute: ToolsRoute,
+  UploadsRoute: UploadsRoute,
+  WorkflowsRoute: WorkflowsRoute,
+  StudioToolRoute: StudioToolRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
