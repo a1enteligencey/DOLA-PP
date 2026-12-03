@@ -85,9 +85,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Independent AI Studio" },
-      { name: "description", content: "An independent creative workspace for image, video, editing, and workflows." },
+      {
+        name: "description",
+        content: "An independent creative workspace for image, video, editing, and workflows.",
+      },
       { property: "og:title", content: "Independent AI Studio" },
-      { property: "og:description", content: "Your independent image, video, and creative workflow workspace." },
+      {
+        property: "og:description",
+        content: "Your independent image, video, and creative workflow workspace.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -97,7 +103,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -126,7 +135,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <WorkspaceProvider><StudioShell><Outlet /></StudioShell></WorkspaceProvider>
+      <WorkspaceProvider>
+        <StudioShell>
+          <Outlet />
+        </StudioShell>
+      </WorkspaceProvider>
       <Toaster theme="dark" />
     </QueryClientProvider>
   );

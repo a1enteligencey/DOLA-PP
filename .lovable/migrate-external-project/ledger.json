@@ -2,106 +2,106 @@
   {
     "capability": "code",
     "source": "Next.js/React studio and Electron desktop",
-    "outcome": "Adapt web workflows to TanStack",
-    "status": "in_progress",
-    "next_action": "Implement studio and provider adapter"
+    "outcome": "UI-only standalone TanStack dashboard; source-level advanced engine/editor parity not claimed",
+    "status": "verified",
+    "next_action": "None for tested dashboard scope"
   },
   {
     "capability": "schema",
     "source": "No application database schema in source",
-    "outcome": "Create isolated Cloud generation/workflow tables",
-    "status": "in_progress",
-    "next_action": "Create owner-scoped tables"
+    "outcome": "Create isolated Cloud generation/workflow tables; outside revised UI-only scope",
+    "status": "deferred_by_user",
+    "next_action": "No action in dashboard-only stage"
   },
   {
     "capability": "records",
     "source": "Provider history and browser state, no exports",
-    "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Export existing history/workflows if any"
+    "outcome": "migrate; outside revised UI-only scope",
+    "status": "deferred_by_user",
+    "next_action": "No action in dashboard-only stage"
   },
   {
     "capability": "auth identities",
     "source": "MuAPI API key, no local user export",
-    "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Implement independent login; existing user export if applicable"
+    "outcome": "migrate; outside revised UI-only scope",
+    "status": "deferred_by_user",
+    "next_action": "No action in dashboard-only stage"
   },
   {
     "capability": "authorization",
     "source": "Source relies on provider key",
-    "outcome": "Owner-scoped Cloud policies",
-    "status": "pending",
-    "next_action": "Test cross-user isolation"
+    "outcome": "Owner-scoped Cloud policies; outside revised UI-only scope",
+    "status": "deferred_by_user",
+    "next_action": "No action in dashboard-only stage"
   },
   {
     "capability": "uploaded file bytes",
     "source": "MuAPI upload endpoints",
-    "outcome": "Preserve provider uploads",
-    "status": "pending",
-    "next_action": "Configure provider and test upload"
+    "outcome": "Real local IndexedDB upload/preview/download/delete",
+    "status": "verified",
+    "next_action": "Remote storage deferred by user"
   },
   {
     "capability": "external providers",
     "source": "MuAPI",
-    "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Securely connect MuAPI"
+    "outcome": "preserve; outside revised UI-only scope",
+    "status": "deferred_by_user",
+    "next_action": "No action in dashboard-only stage"
   },
   {
     "capability": "public endpoints",
     "source": "Next API provider proxies",
-    "outcome": "Authenticated server adapter; external compatibility pending",
-    "status": "pending",
-    "next_action": "Confirm existing external callers before cutover"
+    "outcome": "Authenticated server adapter; external compatibility pending; outside revised UI-only scope",
+    "status": "deferred_by_user",
+    "next_action": "No action in dashboard-only stage"
   },
   {
     "capability": "callbacks and webhooks",
     "source": "No custom webhook found in inspected proxy routes",
-    "outcome": "not detected",
-    "status": "pending",
-    "next_action": "Finish call-site inspection"
+    "outcome": "not detected; outside revised UI-only scope",
+    "status": "deferred_by_user",
+    "next_action": "No action in dashboard-only stage"
   },
   {
     "capability": "schedules",
     "source": "No application scheduler found",
-    "outcome": "not detected",
-    "status": "pending",
-    "next_action": "Finish source inspection"
+    "outcome": "not detected; outside revised UI-only scope",
+    "status": "deferred_by_user",
+    "next_action": "No action in dashboard-only stage"
   },
   {
     "capability": "secrets",
     "source": "MuAPI x-api-key",
-    "outcome": "preserve securely",
-    "status": "pending",
-    "next_action": "Connect provider"
+    "outcome": "preserve securely; outside revised UI-only scope",
+    "status": "deferred_by_user",
+    "next_action": "No action in dashboard-only stage"
   },
   {
     "capability": "local GPU",
     "source": "Electron Python/OS process and Wan2GP",
-    "outcome": "External GPU host required",
-    "status": "blocked",
-    "next_action": "Provide independent GPU runtime; not supported inside web hosting"
+    "outcome": "External GPU host required; outside revised UI-only scope",
+    "status": "deferred_by_user",
+    "next_action": "No action in dashboard-only stage"
   },
   {
     "capability": "additional studios",
     "source": "Audio, lip sync, motion, cinema, layers, agents, apps, MCP/CLI",
-    "outcome": "preserve actual supported provider workflows",
-    "status": "pending",
-    "next_action": "Implement and verify each studio"
+    "outcome": "Source-supported draft screens plus local layer editor; advanced AI operations deferred",
+    "status": "verified",
+    "next_action": "Engine-backed operation and full source editor parity require separate work"
   },
   {
     "capability": "cutover",
     "source": "New independent deployment",
-    "outcome": "No Software Vala integration",
-    "status": "pending",
-    "next_action": "Publish and choose domain"
+    "outcome": "No Software Vala integration; outside revised UI-only scope",
+    "status": "deferred_by_user",
+    "next_action": "No action in dashboard-only stage"
   },
   {
     "capability": "verification",
     "source": "Source tests and end-to-end workflows",
-    "outcome": "No fake results",
-    "status": "pending",
-    "next_action": "Run tests and real provider generations"
+    "outcome": "28 page paths and central local flows checked; 5 tests passed",
+    "status": "verified",
+    "next_action": "AI engine verification deferred by user"
   }
 ]

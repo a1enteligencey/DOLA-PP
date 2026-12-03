@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Dashboard architecture
+- Keep route pages in `src/routes` and shared workspace UI in `src/components/studio`; the root mounts the shared shell and workspace provider so navigation preserves local state.
+- At the UI-only stage, store draft records and uploaded media bytes in IndexedDB and never call generation providers; this makes local actions real without simulating AI outputs.
+- Use the source-derived catalog and special-workflow definitions for model controls; keep source attribution and exclude source dummy listings to avoid inventing capabilities.
+- Keep visual tokens and reusable workspace styles in `src/styles.css`; use the shared Button for interactive commands to retain consistent states.
