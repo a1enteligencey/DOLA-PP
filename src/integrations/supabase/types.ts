@@ -20,22 +20,23 @@ export type Database = {
           created_at: string
           error: string | null
           id: string
-          inputs: Json
+          inputs: NonNullable<Json>
           model_id: string
-          outputs: Json
+          outputs: NonNullable<Json>
           prompt: string
           request_id: string | null
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
           error?: string | null
           id?: string
-          inputs?: Json
+          inputs?: NonNullable<Json>
           model_id: string
-          outputs?: Json
+          outputs?: NonNullable<Json>
           prompt?: string
           request_id?: string | null
           status?: string
@@ -46,12 +47,99 @@ export type Database = {
           created_at?: string
           error?: string | null
           id?: string
-          inputs?: Json
+          inputs?: NonNullable<Json>
           model_id?: string
-          outputs?: Json
+          outputs?: NonNullable<Json>
           prompt?: string
           request_id?: string | null
           status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_path: string | null
+          created_at: string
+          display_name: string
+          id: string
+          preferences: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          avatar_path?: string | null
+          created_at?: string
+          display_name?: string
+          id: string
+          preferences?: NonNullable<Json>
+        }
+        Update: {
+          avatar_path?: string | null
+          created_at?: string
+          display_name?: string
+          id?: string
+          preferences?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      studio_assets: {
+        Row: {
+          created_at: string
+          id: string
+          mime_type: string
+          name: string
+          size: number
+          storage_path: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          mime_type: string
+          name: string
+          size: number
+          storage_path: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          mime_type?: string
+          name?: string
+          size?: number
+          storage_path?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      studio_drafts: {
+        Row: {
+          category: string
+          created_at: string
+          id: string
+          inputs: NonNullable<Json>
+          model_id: string
+          prompt: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          created_at?: string
+          id?: string
+          inputs?: NonNullable<Json>
+          model_id: string
+          prompt?: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          id?: string
+          inputs?: NonNullable<Json>
+          model_id?: string
+          prompt?: string
           user_id?: string
         }
         Relationships: []
@@ -61,21 +149,22 @@ export type Database = {
           created_at: string
           id: string
           name: string
-          steps: Json
+          steps: NonNullable<Json>
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           name: string
-          steps?: Json
+          steps?: NonNullable<Json>
           user_id: string
         }
         Update: {
           created_at?: string
           id?: string
           name?: string
-          steps?: Json
+          steps?: NonNullable<Json>
           user_id?: string
         }
         Relationships: []

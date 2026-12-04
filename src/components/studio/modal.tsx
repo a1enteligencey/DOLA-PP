@@ -1,4 +1,5 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 export function Modal({
@@ -10,49 +11,23 @@ export function Modal({
   children: ReactNode;
   onClose: () => void;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const previous = document.activeElement;
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-      if (e.key === "Tab") {
-        const controls = ref.current?.querySelectorAll<HTMLElement>(
-          "button,input,select,textarea,a[href]",
-        );
-        const first = controls?.[0],
-          last = controls?.[controls.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last?.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first?.focus();
-        }
-      }
-    };
-    document.addEventListener("keydown", handler);
-    ref.current?.querySelector<HTMLElement>("button")?.focus();
-    return () => {
-      document.removeEventListener("keydown", handler);
-      if (previous instanceof HTMLElement) previous.focus();
-    };
-  }, [onClose]);
+  const previous = useRef<HTMLElement | null>(null);
   return (
-    <div
-      className="modal-backdrop"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <div ref={ref} className="modal" role="dialog" aria-modal="true" aria-label={title}>
+    <Dialog.Root open onOpenChange={(open) => { if (!open) onClose(); }}>
+      <Dialog.Portal>
+      <Dialog.Overlay className="studio-modal-overlay" />
+      <Dialog.Content className="modal studio-modal-content" aria-describedby={undefined}
+        onOpenAutoFocus={() => { previous.current = document.activeElement instanceof HTMLElement ? document.activeElement : null; }}
+        onCloseAutoFocus={(event) => { event.preventDefault(); previous.current?.focus(); }}>
         <div className="modal-header">
-          <h2>{title}</h2>
-          <Button variant="ghost" size="icon" aria-label="Close dialog" onClick={onClose}>
+          <Dialog.Title>{title}</Dialog.Title>
+          <Dialog.Close asChild><Button variant="ghost" size="icon" aria-label="Close dialog">
             <X />
-          </Button>
+          </Button></Dialog.Close>
         </div>
         {children}
-      </div>
-    </div>
+      </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }

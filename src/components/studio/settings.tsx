@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { PageHeading } from "./shell";
 import { useWorkspace } from "./workspace-context";
 import { downloadJSON } from "@/lib/studio/storage";
+import { BackupTools } from "./backup-tools";
 export function WorkspaceSettings() {
   const [name, setName] = useState("Independent workspace"),
     [error, setError] = useState("");
@@ -58,6 +59,7 @@ export function WorkspaceSettings() {
           Save settings
         </Button>
       </section>
+      <BackupTools onPreferencesRestored={() => setName(localStorage.getItem("independent-studio-workspace-name") || "Independent workspace")} />
       <section className="settings-section">
         <h2>Workspace data</h2>
         <div className="field-note mb-5">
