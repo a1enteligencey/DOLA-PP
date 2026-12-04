@@ -2,9 +2,9 @@
   {
     "capability": "code",
     "source": "Next.js/React studio and Electron desktop",
-    "outcome": "UI-only standalone TanStack dashboard; source-level advanced engine/editor parity not claimed",
-    "status": "verified",
-    "next_action": "None for tested dashboard scope"
+    "outcome": "Full standalone production migration requested; existing dashboard preserved",
+    "status": "in_progress",
+    "next_action": "Restore provider-backed operations and verify source capabilities"
   },
   {
     "capability": "schema",

@@ -6,3 +6,9 @@
 - [x] Test all 28 page paths, representative controls, dialogs, uploads and responsive layouts.
 - [x] Document source coverage and explicitly deferred AI engines; no external provider, GPU or payment work.
 - [x] Stop provider connection and infrastructure work per updated dashboard-only brief.
+- [ ] Reinspect source and restore full-production capability tracking following the new brief.
+- [ ] Add secure provider submission, polling, durable generation history, and result downloads.
+- [ ] Add accounts, display-name/avatar/preferences profiles, and private Cloud workspace storage.
+- [ ] Preserve executable source workflows and advanced tools, documenting any external blockers.
+- [ ] Verify signed-in storage, access isolation, and real generation when provider credentials are available.
+- [ ] Deliver source, API/database/deployment documentation and a truthful verification report.
