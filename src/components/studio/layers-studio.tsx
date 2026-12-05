@@ -78,11 +78,12 @@ export function LayersStudio() {
               ))}
             </select>
           </div>
-          <div className="segmented">
+          <div className="segmented" role="group" aria-label="Editing tools">
             <Button
               variant={tool === "pointer" ? "secondary" : "ghost"}
               title="Pointer"
               aria-label="Pointer tool"
+              aria-pressed={tool === "pointer"}
               onClick={() => setTool("pointer")}
             >
               <MousePointer2 />
@@ -91,6 +92,7 @@ export function LayersStudio() {
               variant={tool === "brush" ? "secondary" : "ghost"}
               title="Annotation brush"
               aria-label="Annotation brush"
+              aria-pressed={tool === "brush"}
               onClick={() => setTool("brush")}
             >
               <Pencil />
@@ -171,7 +173,7 @@ export function LayersStudio() {
               >
                 <ZoomOut />
               </Button>
-              {zoom}%
+              <span role="status" aria-live="polite" aria-label={`Zoom ${zoom}%`}>{zoom}%</span>
               <Button
                 size="icon"
                 variant="ghost"
@@ -188,7 +190,8 @@ export function LayersStudio() {
               <canvas
                 ref={ref}
                 className={tool === "brush" ? "editor-canvas brush" : "editor-canvas"}
-                aria-label="Editable image canvas"
+                role="img"
+                aria-label="Editable image canvas. Use the brush tool with a pointer to annotate; color controls are keyboard accessible."
                 onPointerDown={(e) => {
                   drawing.current = true;
                   e.currentTarget.setPointerCapture(e.pointerId);

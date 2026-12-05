@@ -34,3 +34,6 @@ use the editor.
 - At the UI-only stage, store draft records and uploaded media bytes in IndexedDB and never call generation providers; this makes local actions real without simulating AI outputs.
 - Use the source-derived catalog and special-workflow definitions for model controls; keep source attribution and exclude source dummy listings to avoid inventing capabilities.
 - Keep visual tokens and reusable workspace styles in `src/styles.css`; use the shared Button for interactive commands to retain consistent states.
+- Local backups use the versioned `independent-ai-studio-backup` JSON format, validate every record and media byte length before one IndexedDB transaction, and keep existing records unless replacement is chosen; this prevents partial or silent overwrites.
+- Studio dialogs use the Radix-based `Modal`; toggles expose `aria-pressed`, navigation exposes `aria-current`, and the shell provides one skip-linked `<main>` for keyboard and screen-reader users.
+- Lovable Cloud holds private profiles, studio records and the private `studio-media` bucket scoped by owner ID; MuAPI remains the preserved generation provider and must not be bypassed after the user declines its connection.

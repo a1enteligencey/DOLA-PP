@@ -68,7 +68,7 @@ export function ModelLibrary() {
             </option>
           ))}
         </select>
-        <span className="subtle self-center">{models.length} models</span>
+        <span className="subtle self-center" role="status" aria-live="polite">{models.length} models</span>
       </div>
       <div className="model-grid">
         {models.slice(0, limit).map((m) => (
@@ -84,12 +84,12 @@ export function ModelLibrary() {
                 `${m.name} ${categories.find((c) => c.id === m.category)?.short.toLowerCase()} model from the reference catalog.`}
             </p>
             <div className="model-card-foot">
-              <Button variant="ghost" size="sm" onClick={() => setDetail(m.id)}>
+              <Button variant="ghost" size="sm" aria-label={`View ${m.name} details`} onClick={() => setDetail(m.id)}>
                 <Info />
                 Details
               </Button>
               <Button variant="secondary" size="sm" asChild>
-                <Link to="/studio/$tool" params={{ tool: m.category }} search={{ model: m.id }}>
+                <Link to="/studio/$tool" params={{ tool: m.category }} search={{ model: m.id }} aria-label={`Use ${m.name}`}>
                   Use model
                   <ArrowRight />
                 </Link>
@@ -172,6 +172,7 @@ export function AssetLibrary({ uploadMode = false }: { uploadMode?: boolean }) {
         multiple
         accept="image/*,video/*,audio/*"
         hidden
+        aria-label="Choose media files"
         onChange={(e) => {
           if (e.target.files) handle(Array.from(e.target.files));
           e.target.value = "";
@@ -240,7 +241,10 @@ export function AssetLibrary({ uploadMode = false }: { uploadMode?: boolean }) {
                 aria-label={`Preview ${a.name}`}
                 onClick={() => setSelected(a)}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter") setSelected(a);
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelected(a);
+                  }
                 }}
               >
                 <AssetPreview asset={a} />
@@ -353,10 +357,11 @@ export function HistoryLibrary() {
           </Button>
         }
       />
-      <div className="segmented max-w-sm">
+      <div className="segmented max-w-sm" role="group" aria-label="History view">
         <Button
           size="sm"
           variant={tab === "drafts" ? "secondary" : "ghost"}
+          aria-pressed={tab === "drafts"}
           onClick={() => setTab("drafts")}
         >
           Saved drafts ({drafts.length})
@@ -364,6 +369,7 @@ export function HistoryLibrary() {
         <Button
           size="sm"
           variant={tab === "generated" ? "secondary" : "ghost"}
+          aria-pressed={tab === "generated"}
           onClick={() => setTab("generated")}
         >
           Generated media (0)
@@ -397,6 +403,7 @@ export function HistoryLibrary() {
                 <div className="history-actions">
                   <Button variant="secondary" size="sm" asChild>
                     <Link
+                      aria-label={`Open draft for ${catalog.find((m) => m.id === d.modelId)?.name || d.modelId}`}
                       to="/studio/$tool"
                       params={{ tool: d.category }}
                       search={{ draft: d.id, model: d.modelId }}
@@ -409,7 +416,7 @@ export function HistoryLibrary() {
                     size="icon"
                     variant="ghost"
                     title="Export draft"
-                    aria-label="Export draft"
+                    aria-label={`Export draft for ${catalog.find((m) => m.id === d.modelId)?.name || d.modelId}`}
                     onClick={() => downloadJSON(d, `${d.id}.json`)}
                   >
                     <Download />
@@ -418,7 +425,7 @@ export function HistoryLibrary() {
                     size="icon"
                     variant="ghost"
                     title="Delete draft"
-                    aria-label="Delete draft"
+                    aria-label={`Delete draft for ${catalog.find((m) => m.id === d.modelId)?.name || d.modelId}`}
                     onClick={() => setDeleteId(d.id)}
                   >
                     <Trash2 />

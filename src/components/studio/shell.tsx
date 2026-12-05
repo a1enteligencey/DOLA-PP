@@ -47,8 +47,9 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
         : pathname.slice(1).replaceAll("-", " ");
   return (
     <div className="studio-shell">
-      {open && <div className="sidebar-backdrop" onClick={() => setOpen(false)} />}
-      <aside className={`sidebar ${open ? "open" : ""}`}>
+      <a href="#main-content" className="skip-link">Skip to main content</a>
+      {open && <div className="sidebar-backdrop" aria-hidden="true" onClick={() => setOpen(false)} />}
+      <aside id="studio-navigation" aria-label="Studio navigation" className={`sidebar ${open ? "open" : ""}`} onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}>
         <Link to="/" className="brand" onClick={() => setOpen(false)}>
           <span className="brand-symbol">
             <Sparkles size={29} />
@@ -61,6 +62,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
           to="/"
           className="nav-link"
           data-active={pathname === "/"}
+          aria-current={pathname === "/" ? "page" : undefined}
           onClick={() => setOpen(false)}
         >
           <LayoutDashboard />
@@ -74,9 +76,10 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
             params={{ tool: t.id }}
             className="nav-link"
             data-active={pathname === `/studio/${t.id}`}
+            aria-current={pathname === `/studio/${t.id}` ? "page" : undefined}
             onClick={() => setOpen(false)}
           >
-            <t.icon />
+            <t.icon aria-hidden="true" />
             {t.name}
           </Link>
         ))}
@@ -84,6 +87,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
           to="/tools"
           className="nav-link"
           data-active={pathname === "/tools"}
+            aria-current={pathname === "/tools" ? "page" : undefined}
           onClick={() => setOpen(false)}
         >
           <Layers />
@@ -94,6 +98,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
           to="/workflows"
           className="nav-link"
           data-active={pathname === "/workflows"}
+            aria-current={pathname === "/workflows" ? "page" : undefined}
           onClick={() => setOpen(false)}
         >
           <GitBranch />
@@ -111,9 +116,10 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
             to={t.to}
             className="nav-link"
             data-active={pathname === t.to}
+            aria-current={pathname === t.to ? "page" : undefined}
             onClick={() => setOpen(false)}
           >
-            <t.icon />
+            <t.icon aria-hidden="true" />
             {t.name}
           </Link>
         ))}
@@ -122,6 +128,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
             to="/settings"
             className="nav-link"
             data-active={pathname === "/settings"}
+            aria-current={pathname === "/settings" ? "page" : undefined}
             onClick={() => setOpen(false)}
           >
             <Settings2 />
@@ -138,14 +145,16 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </aside>
-      <main className="main-shell">
+      <div className="main-shell">
         <header className="topbar">
           <div className="breadcrumb">
             <Button
               variant="ghost"
               size="icon"
               className="mobile-menu"
-              aria-label="Open navigation"
+              aria-label={open ? "Close navigation" : "Open navigation"}
+              aria-expanded={open}
+              aria-controls="studio-navigation"
               onClick={() => setOpen(!open)}
             >
               {open ? <X /> : <Menu />}
@@ -155,14 +164,14 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
             <strong className="capitalize">{title}</strong>
           </div>
           <div className="topbar-right">
-            <span className="mode-tag">UI workspace · Engine offline</span>
+            <span className="mode-tag" role="status">UI workspace · Engine offline</span>
             <Link to="/settings" aria-label="Workspace settings" className="avatar">
               IS
             </Link>
           </div>
         </header>
-        <div className="content">{children}</div>
-      </main>
+        <main id="main-content" tabIndex={-1} className="content">{children}</main>
+      </div>
     </div>
   );
 }

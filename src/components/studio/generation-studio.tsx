@@ -161,8 +161,8 @@ export function GenerationStudio({
             </div>
           </div>
           {tool === "video" && (
-            <div className="segmented">
-              <span className="text-xs p-2 text-center">Text to video</span>
+            <div className="segmented" role="group" aria-label="Video mode">
+              <span className="text-xs p-2 text-center" aria-current="page">Text to video</span>
               <Button variant="ghost" size="sm" asChild>
                 <Link to="/studio/$tool" params={{ tool: "image-to-video" }}>
                   Image to video
@@ -180,7 +180,10 @@ export function GenerationStudio({
                 aria-label="Upload reference media"
                 onClick={() => fileRef.current?.click()}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter") fileRef.current?.click();
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    fileRef.current?.click();
+                  }
                 }}
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={async (e) => {
@@ -206,6 +209,7 @@ export function GenerationStudio({
                 ref={fileRef}
                 type="file"
                 hidden
+                aria-label="Choose reference media"
                 accept="image/*,video/*,audio/*"
                 onChange={async (e) => {
                   if (e.target.files) {
@@ -268,6 +272,7 @@ export function GenerationStudio({
             variant="ghost"
             size="sm"
             className="w-full mb-3"
+            aria-expanded={advanced}
             onClick={() => setAdvanced(!advanced)}
           >
             <ChevronDown />
@@ -281,7 +286,7 @@ export function GenerationStudio({
             </span>
           </div>
           {error && (
-            <p role="alert" className="error-message">
+            <p id="studio-error" role="alert" className="error-message">
               {error}
             </p>
           )}
@@ -306,7 +311,7 @@ export function GenerationStudio({
         <section className="preview-panel">
           <div className="preview-header">
             <span>Preview workspace</span>
-            <span className="badge">{asset ? "Reference media" : "No output yet"}</span>
+            <span className="badge" role="status">{asset ? "Reference media" : "No output yet"}</span>
           </div>
           <div className="preview-area">
             {asset ? (
@@ -353,6 +358,8 @@ export function GenerationStudio({
                   key={a.id}
                   variant="outline"
                   className="h-auto p-3 flex-col"
+                  aria-label={`Use ${a.name} as reference`}
+                  aria-pressed={selectedAsset === a.id}
                   onClick={() => {
                     setSelectedAsset(a.id);
                     setSaved(false);

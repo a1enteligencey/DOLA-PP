@@ -12,5 +12,5 @@
 - [ ] Preserve executable source workflows and advanced tools, documenting any external blockers.
 - [ ] Verify signed-in storage, access isolation, and real generation when provider credentials are available.
 - [ ] Deliver source, API/database/deployment documentation and a truthful verification report.
-- [ ] Add local workspace export/restore for studio records, media, drafts, workflows and preferences without provider connections.
-- [ ] Improve keyboard navigation and screen-reader labels across studio, library, workflow controls and dialogs.
+- [x] Add local workspace export/restore for studio records, media, drafts, workflows and preferences without provider connections.
+- [x] Improve keyboard navigation and screen-reader labels across studio, library, workflow controls and dialogs.

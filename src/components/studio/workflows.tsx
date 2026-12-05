@@ -78,6 +78,7 @@ export function WorkflowStudio() {
                 <Button
                   variant="secondary"
                   size="sm"
+                  aria-label={`Edit ${w.name}`}
                   onClick={() => {
                     setEditing(w);
                     setError("");
@@ -90,7 +91,7 @@ export function WorkflowStudio() {
                     variant="ghost"
                     size="icon"
                     title="Export workflow"
-                    aria-label="Export workflow"
+                    aria-label={`Export ${w.name}`}
                     onClick={() => downloadJSON(w, `${w.name}.json`)}
                   >
                     <Download />
@@ -99,7 +100,7 @@ export function WorkflowStudio() {
                     variant="ghost"
                     size="icon"
                     title="Delete workflow"
-                    aria-label="Delete workflow"
+                    aria-label={`Delete ${w.name}`}
                     onClick={() => setDeleteId(w.id)}
                   >
                     <Trash2 />
@@ -136,7 +137,7 @@ export function WorkflowStudio() {
             />
           </div>
           {editing.steps.map((s, i) => (
-            <div className="workflow-step" key={i}>
+            <fieldset className="workflow-step" key={i} aria-label={`Workflow step ${i + 1}`}>
               <div className="workflow-step-header">
                 <span>Step {i + 1}</span>
                 <Button
@@ -180,9 +181,9 @@ export function WorkflowStudio() {
                 />
               </div>
               {i < editing.steps.length - 1 && (
-                <ArrowDown className="mx-auto text-muted-foreground" size={16} />
+                <ArrowDown aria-hidden="true" className="mx-auto text-muted-foreground" size={16} />
               )}
-            </div>
+            </fieldset>
           ))}
           <Button
             variant="outline"

@@ -111,11 +111,11 @@ export function ConnectionOverview() {
         title="MCP & CLI"
         description="A separate connection boundary for a future integration stage."
       />
-      <div className="segmented max-w-xs">
-        <Button variant={tab === "mcp" ? "secondary" : "ghost"} onClick={() => setTab("mcp")}>
+      <div className="segmented max-w-xs" role="group" aria-label="Connection type">
+        <Button variant={tab === "mcp" ? "secondary" : "ghost"} aria-pressed={tab === "mcp"} onClick={() => setTab("mcp")}>
           MCP
         </Button>
-        <Button variant={tab === "cli" ? "secondary" : "ghost"} onClick={() => setTab("cli")}>
+        <Button variant={tab === "cli" ? "secondary" : "ghost"} aria-pressed={tab === "cli"} onClick={() => setTab("cli")}>
           CLI
         </Button>
       </div>

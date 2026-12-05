@@ -18,12 +18,13 @@ export function InfluencerControls({ onAppend }: { onAppend: (text: string) => v
   return (
     <div className="mb-5 border-y border-border py-4">
       <h3 className="text-sm mb-4">Character direction</h3>
-      <div className="flex flex-wrap gap-2 mb-4">
+      <div className="flex flex-wrap gap-2 mb-4" role="group" aria-label="Character direction categories">
         {Object.entries(groups).map(([key, g]) => (
           <Button
             key={key}
             variant={tab === key ? "secondary" : "ghost"}
             size="sm"
+            aria-pressed={tab === key}
             onClick={() => setTab(key)}
           >
             {g.label}

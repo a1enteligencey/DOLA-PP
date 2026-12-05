@@ -1146,3 +1146,53 @@ textarea.form-input {
 .zoom-200 canvas {
   max-width: 200%;
 }
+.studio-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: oklch(0.08 0 0 / 0.8);
+}
+.studio-modal-content {
+  position: fixed;
+  z-index: 71;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, calc(100vw - 40px));
+}
+.backup-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 20px;
+}
+.backup-summary div {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 12px;
+}
+.backup-summary dt {
+  font-size: 10px;
+  color: var(--muted-foreground);
+}
+.backup-summary dd {
+  margin: 6px 0 0;
+  font-size: 20px;
+}
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -60px;
+  z-index: 90;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  padding: 10px 14px;
+  border-radius: 5px;
+}
+.skip-link:focus {
+  top: 16px;
+}
+:where(a, button, input, select, textarea, [role="button"], [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}

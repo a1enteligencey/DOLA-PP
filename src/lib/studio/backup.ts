@@ -72,7 +72,8 @@ export async function createBackup(scope: BackupScope = "workspace"): Promise<St
   const workflows = scope === "drafts" ? [] : workspace.workflows;
   const references = new Set(drafts.map((draft) => draft.inputs["reference_asset_id"]).filter((v): v is string => typeof v === "string"));
   const assets = scope === "workspace" ? workspace.assets : workspace.assets.filter((a) => references.has(a.id));
-  const workspaceName = localStorage.getItem(WORKSPACE_NAME_KEY);
+  let workspaceName: string | null = null;
+  try { workspaceName = globalThis.localStorage?.getItem(WORKSPACE_NAME_KEY) ?? null; } catch { /* preferences unavailable */ }
   const backup = { format: "independent-ai-studio-backup" as const, version: 1 as const,
     exportedAt: new Date().toISOString(), drafts, workflows,
     assets: await Promise.all(assets.map(encodeAsset)),
