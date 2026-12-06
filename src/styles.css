@@ -185,6 +185,18 @@
   --destructive: oklch(0.68 0.18 25);
   --destructive-foreground: var(--foreground);
   --shadow-soft: 0 10px 40px oklch(0.08 0 0 / 0.2);
+  --google-background: #131314;
+  --google-border: #8E918F;
+  --google-foreground: #E3E3E3;
+}
+.google-sign-in {
+  background: var(--google-background);
+  border-color: var(--google-border);
+  color: var(--google-foreground);
+  gap: 10px;
+  padding-inline: 12px;
+  font-size: 14px;
+  font-weight: 500;
 }
 * {
   letter-spacing: 0;

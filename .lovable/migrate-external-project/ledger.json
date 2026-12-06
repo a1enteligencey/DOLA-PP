@@ -9,37 +9,37 @@
   {
     "capability": "schema",
     "source": "No application database schema in source",
-    "outcome": "Create isolated Cloud generation/workflow tables; outside revised UI-only scope",
-    "status": "pending",
-    "next_action": "Implement and verify under restored production scope"
+    "outcome": "Private signed-in Cloud workspace with owner-only access",
+    "status": "verified",
+    "next_action": "None"
   },
   {
     "capability": "records",
     "source": "Provider history and browser state, no exports",
-    "outcome": "migrate; outside revised UI-only scope",
-    "status": "pending",
-    "next_action": "Implement and verify under restored production scope"
+    "outcome": "Private signed-in Cloud workspace with owner-only access",
+    "status": "verified",
+    "next_action": "None"
   },
   {
     "capability": "auth identities",
     "source": "MuAPI API key, no local user export",
-    "outcome": "migrate; outside revised UI-only scope",
-    "status": "pending",
-    "next_action": "Implement and verify under restored production scope"
+    "outcome": "Private signed-in Cloud workspace with owner-only access",
+    "status": "verified",
+    "next_action": "None"
   },
   {
     "capability": "authorization",
     "source": "Source relies on provider key",
-    "outcome": "Owner-scoped Cloud policies; outside revised UI-only scope",
-    "status": "pending",
-    "next_action": "Implement and verify under restored production scope"
+    "outcome": "Private signed-in Cloud workspace with owner-only access",
+    "status": "verified",
+    "next_action": "None"
   },
   {
     "capability": "uploaded file bytes",
     "source": "MuAPI upload endpoints",
-    "outcome": "Real local IndexedDB upload/preview/download/delete",
-    "status": "in_progress",
-    "next_action": "Remote storage deferred by user"
+    "outcome": "Signed-in uploads use private Cloud storage; signed-out uploads stay local",
+    "status": "verified",
+    "next_action": "None"
   },
   {
     "capability": "external providers",
@@ -107,8 +107,8 @@
   {
     "capability": "user profiles",
     "source": "User requests profiles",
-    "outcome": "Private display name, avatar and preferences",
-    "status": "in_progress",
-    "next_action": "Create profiles and verify signup ownership"
+    "outcome": "Private signed-in Cloud workspace with owner-only access",
+    "status": "verified",
+    "next_action": "None"
   }
 ]

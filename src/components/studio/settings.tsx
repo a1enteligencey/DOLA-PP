@@ -6,7 +6,10 @@ import { PageHeading } from "./shell";
 import { useWorkspace } from "./workspace-context";
 import { downloadJSON } from "@/lib/studio/storage";
 import { BackupTools } from "./backup-tools";
+import { AccountPanel } from "./account-panel";
+import { useAccount } from "./account-context";
 export function WorkspaceSettings() {
+  const { user } = useAccount();
   const [name, setName] = useState("Independent workspace"),
     [error, setError] = useState("");
   const { drafts, workflows, assets } = useWorkspace();
@@ -23,6 +26,7 @@ export function WorkspaceSettings() {
         title="Workspace Settings"
         description="Your independent workspace, your creative space."
       />
+      <AccountPanel />
       <section className="settings-section">
         <h2>Workspace</h2>
         <div className="field">
@@ -65,7 +69,7 @@ export function WorkspaceSettings() {
         <div className="field-note mb-5">
           {drafts.length} drafts · {workflows.length} workflows · {assets.length} assets
           <br />
-          Workspace files and drafts stay in this browser. Clearing browser data removes them.
+          {user ? "Signed-in drafts, workflows and uploads are saved privately in Lovable Cloud. Local backups remain separate." : "Workspace files and drafts stay in this browser. Clearing browser data removes them."}
         </div>
         <Button
           variant="outline"

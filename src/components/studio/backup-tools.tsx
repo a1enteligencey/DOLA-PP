@@ -5,8 +5,10 @@ import { createBackup, parseBackup, applyBackup, WORKSPACE_NAME_KEY, type Studio
 import { downloadBlob } from "@/lib/studio/storage";
 import { useWorkspace } from "./workspace-context";
 import { Modal } from "./modal";
+import { useAccount } from "./account-context";
 
 export function BackupTools({ onPreferencesRestored }: { onPreferencesRestored?: () => void }) {
+  const { user } = useAccount();
   const { refresh } = useWorkspace();
   const input = useRef<HTMLInputElement>(null);
   const [scope, setScope] = useState<BackupScope>("workspace");
@@ -66,7 +68,7 @@ export function BackupTools({ onPreferencesRestored }: { onPreferencesRestored?:
     </div>
     <input ref={input} type="file" accept=".json,application/json" hidden aria-label="Choose a studio backup"
       onChange={(e) => { const file = e.target.files?.[0]; if (file) void inspect(file); e.target.value = ""; }} />
-    <p className="field-note">Local files only. Full backups include uploaded media bytes; unsaved editor changes are not included.</p>
+    <p className="field-note">{user ? "Browser-local workspace only; Cloud records are not included or changed. Sign out to view restored local records. " : "Local files only. "}Full backups include uploaded media bytes; unsaved editor changes are not included.</p>
     <p role="status" aria-live="polite" className="field-note">{message}</p>
     {!backup && error && <p role="alert" className="error-message">{error}</p>}
     {backup && <Modal title="Restore studio backup" onClose={() => { if (!busy) { setBackup(null); setError(""); } }}>

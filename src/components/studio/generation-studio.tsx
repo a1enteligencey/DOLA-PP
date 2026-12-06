@@ -22,6 +22,7 @@ import { AssetPreview } from "./asset-preview";
 import { Modal } from "./modal";
 import { InfluencerControls } from "./influencer-controls";
 import { Link } from "@tanstack/react-router";
+import { useAccount } from "./account-context";
 export function GenerationStudio({
   tool,
   initialModel,
@@ -31,6 +32,7 @@ export function GenerationStudio({
   initialModel?: string;
   initialDraft?: string;
 }) {
+  const { user } = useAccount();
   const category = tool === "cinema" || tool === "influencer" ? "image" : tool;
   const models = modelsFor(category);
   const [modelId, setModelId] = useState(initialModel || models[0]?.id || "");
@@ -92,7 +94,7 @@ export function GenerationStudio({
         status: "draft",
       });
       setSaved(true);
-      toast.success("Draft saved in this browser. No generation was started.");
+      toast.success(`Draft saved ${user ? "privately in Lovable Cloud" : "in this browser"}. No generation was started.`);
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Could not save draft.");
     }
@@ -201,7 +203,7 @@ export function GenerationStudio({
                 ) : (
                   <>
                     <p>Drop an image, video, or audio file</p>
-                    <small>Saved locally · never sent to a provider</small>
+                    <small>{user ? "Saved privately" : "Saved locally"} · never sent to a provider</small>
                   </>
                 )}
               </div>

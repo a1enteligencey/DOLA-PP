@@ -21,6 +21,7 @@ import { AssetPreview, downloadAsset } from "./asset-preview";
 import { Modal } from "./modal";
 import { downloadJSON } from "@/lib/studio/storage";
 import type { Asset } from "@/lib/studio/types";
+import { useAccount } from "./account-context";
 export function ModelLibrary() {
   const [search, setSearch] = useState(""),
     [category, setCategory] = useState("all"),
@@ -131,6 +132,7 @@ export function ModelLibrary() {
   );
 }
 export function AssetLibrary({ uploadMode = false }: { uploadMode?: boolean }) {
+  const { user } = useAccount();
   const { assets, upload, remove } = useWorkspace();
   const [search, setSearch] = useState(""),
     [filter, setFilter] = useState("all"),
@@ -204,7 +206,7 @@ export function AssetLibrary({ uploadMode = false }: { uploadMode?: boolean }) {
         >
           <Upload />
           <p>Drop files here, or browse your device</p>
-          <small>Images, video, and audio · stored only in this browser</small>
+          <small>Images, video, and audio · {user ? "saved privately in Cloud" : "stored only in this browser"}</small>
         </div>
       )}
       <div className="toolbar">
@@ -307,7 +309,7 @@ export function AssetLibrary({ uploadMode = false }: { uploadMode?: boolean }) {
       {deleteId && (
         <Modal title="Delete this file?" onClose={() => setDeleteId("")}>
           <p className="text-xs text-muted-foreground mb-5">
-            This removes the file from this browser workspace. Your original file is unchanged.
+            This removes the file from your current workspace. Your original file is unchanged.
           </p>
           <div className="flex justify-end gap-2">
             <Button variant="outline" onClick={() => setDeleteId("")}>
@@ -451,13 +453,13 @@ export function HistoryLibrary() {
       {deleteId && (
         <Modal title="Delete draft?" onClose={() => setDeleteId("")}>
           <p className="text-xs text-muted-foreground mb-5">
-            This draft will be removed from your local history.
+            This draft will be removed from your current workspace history.
           </p>
           <Button
             variant="destructive"
             onClick={async () => {
-              await remove("drafts", deleteId);
-              setDeleteId("");
+              try { await remove("drafts", deleteId); setDeleteId(""); }
+              catch { toast.error("Could not remove draft."); }
             }}
           >
             <Trash2 />

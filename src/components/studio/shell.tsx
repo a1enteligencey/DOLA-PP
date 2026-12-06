@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { categories } from "@/lib/studio/catalog";
+import { useAccount } from "./account-context";
 const tools = [
   { id: "image", name: "Image Studio", icon: Image },
   { id: "video", name: "Video Studio", icon: Film },
@@ -35,6 +36,7 @@ const tools = [
   { id: "audio", name: "Audio Studio", icon: AudioLines },
 ];
 export function StudioShell({ children }: { children: React.ReactNode }) {
+  const { user } = useAccount();
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const title =
@@ -164,7 +166,8 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
             <strong className="capitalize">{title}</strong>
           </div>
           <div className="topbar-right">
-            <span className="mode-tag" role="status">UI workspace · Engine offline</span>
+            <span className="mode-tag" role="status">{user ? "Private Cloud" : "Local workspace"} · Engine offline</span>
+            {!user && <Button variant="outline" size="sm" asChild><Link to="/auth">Sign in</Link></Button>}
             <Link to="/settings" aria-label="Workspace settings" className="avatar">
               IS
             </Link>

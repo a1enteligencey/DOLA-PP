@@ -62,7 +62,7 @@ export function WorkflowStudio() {
       <div className="engine-notice max-w-2xl">
         <GitBranch />
         <span>
-          Local workflow drafts only. Execution and provider node schemas await your AI engine.
+          Workflow drafts only. Execution awaits your AI engine.
         </span>
       </div>
       {workflows.length ? (
@@ -211,12 +211,12 @@ export function WorkflowStudio() {
       )}
       {deleteId && (
         <Modal title="Delete workflow?" onClose={() => setDeleteId("")}>
-          <p className="subtle mb-5">This removes the workflow from this browser.</p>
+          <p className="subtle mb-5">This removes the workflow from your current workspace.</p>
           <Button
             variant="destructive"
             onClick={async () => {
-              await remove("workflows", deleteId);
-              setDeleteId("");
+              try { await remove("workflows", deleteId); setDeleteId(""); }
+              catch { toast.error("Could not remove workflow."); }
             }}
           >
             <Trash2 />

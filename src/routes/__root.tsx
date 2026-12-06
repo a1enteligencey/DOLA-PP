@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { StudioShell } from "@/components/studio/shell";
 import { WorkspaceProvider } from "@/components/studio/workspace-context";
 import { Toaster } from "@/components/ui/sonner";
+import { AccountProvider } from "@/components/studio/account-context";
 
 function NotFoundComponent() {
   return (
@@ -135,11 +136,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <WorkspaceProvider>
+      <AccountProvider><WorkspaceProvider>
         <StudioShell>
           <Outlet />
         </StudioShell>
-      </WorkspaceProvider>
+      </WorkspaceProvider></AccountProvider>
       <Toaster theme="dark" />
     </QueryClientProvider>
   );

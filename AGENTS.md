@@ -37,3 +37,4 @@ use the editor.
 - Local backups use the versioned `independent-ai-studio-backup` JSON format, validate every record and media byte length before one IndexedDB transaction, and keep existing records unless replacement is chosen; this prevents partial or silent overwrites.
 - Studio dialogs use the Radix-based `Modal`; toggles expose `aria-pressed`, navigation exposes `aria-current`, and the shell provides one skip-linked `<main>` for keyboard and screen-reader users.
 - Lovable Cloud holds private profiles, studio records and the private `studio-media` bucket scoped by owner ID; MuAPI remains the preserved generation provider and must not be bypassed after the user declines its connection.
+- Share one validated account context; key workspace sessions by account ID and use owner-scoped Cloud reads/writes when signed in, leaving IndexedDB and local backups separate so account changes never import or expose browser-local work automatically.

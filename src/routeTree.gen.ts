@@ -12,10 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppsRouteImport } from './routes/apps'
 import { Route as AssetsRouteImport } from './routes/assets'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ConnectionsRouteImport } from './routes/connections'
 import { Route as CoverageRouteImport } from './routes/coverage'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as ModelsRouteImport } from './routes/models'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as UploadsRouteImport } from './routes/uploads'
@@ -37,6 +39,11 @@ const AssetsRoute = AssetsRouteImport.update({
   path: '/assets',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ConnectionsRoute = ConnectionsRouteImport.update({
   id: '/connections',
   path: '/connections',
@@ -55,6 +62,11 @@ const HistoryRoute = HistoryRouteImport.update({
 const ModelsRoute = ModelsRouteImport.update({
   id: '/models',
   path: '/models',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsRoute = SettingsRouteImport.update({
@@ -87,10 +99,12 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/apps': typeof AppsRoute
   '/assets': typeof AssetsRoute
+  '/auth': typeof AuthRoute
   '/connections': typeof ConnectionsRoute
   '/coverage': typeof CoverageRoute
   '/history': typeof HistoryRoute
   '/models': typeof ModelsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/tools': typeof ToolsRoute
   '/uploads': typeof UploadsRoute
@@ -101,10 +115,12 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/apps': typeof AppsRoute
   '/assets': typeof AssetsRoute
+  '/auth': typeof AuthRoute
   '/connections': typeof ConnectionsRoute
   '/coverage': typeof CoverageRoute
   '/history': typeof HistoryRoute
   '/models': typeof ModelsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/tools': typeof ToolsRoute
   '/uploads': typeof UploadsRoute
@@ -116,10 +132,12 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/apps': typeof AppsRoute
   '/assets': typeof AssetsRoute
+  '/auth': typeof AuthRoute
   '/connections': typeof ConnectionsRoute
   '/coverage': typeof CoverageRoute
   '/history': typeof HistoryRoute
   '/models': typeof ModelsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/tools': typeof ToolsRoute
   '/uploads': typeof UploadsRoute
@@ -132,10 +150,12 @@ export interface FileRouteTypes {
     | '/'
     | '/apps'
     | '/assets'
+    | '/auth'
     | '/connections'
     | '/coverage'
     | '/history'
     | '/models'
+    | '/reset-password'
     | '/settings'
     | '/tools'
     | '/uploads'
@@ -146,10 +166,12 @@ export interface FileRouteTypes {
     | '/'
     | '/apps'
     | '/assets'
+    | '/auth'
     | '/connections'
     | '/coverage'
     | '/history'
     | '/models'
+    | '/reset-password'
     | '/settings'
     | '/tools'
     | '/uploads'
@@ -160,10 +182,12 @@ export interface FileRouteTypes {
     | '/'
     | '/apps'
     | '/assets'
+    | '/auth'
     | '/connections'
     | '/coverage'
     | '/history'
     | '/models'
+    | '/reset-password'
     | '/settings'
     | '/tools'
     | '/uploads'
@@ -175,10 +199,12 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppsRoute: typeof AppsRoute
   AssetsRoute: typeof AssetsRoute
+  AuthRoute: typeof AuthRoute
   ConnectionsRoute: typeof ConnectionsRoute
   CoverageRoute: typeof CoverageRoute
   HistoryRoute: typeof HistoryRoute
   ModelsRoute: typeof ModelsRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SettingsRoute: typeof SettingsRoute
   ToolsRoute: typeof ToolsRoute
   UploadsRoute: typeof UploadsRoute
@@ -209,6 +235,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AssetsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/connections': {
       id: '/connections'
       path: '/connections'
@@ -235,6 +268,13 @@ declare module '@tanstack/react-router' {
       path: '/models'
       fullPath: '/models'
       preLoaderRoute: typeof ModelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings': {
@@ -279,10 +319,12 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppsRoute: AppsRoute,
   AssetsRoute: AssetsRoute,
+  AuthRoute: AuthRoute,
   ConnectionsRoute: ConnectionsRoute,
   CoverageRoute: CoverageRoute,
   HistoryRoute: HistoryRoute,
   ModelsRoute: ModelsRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SettingsRoute: SettingsRoute,
   ToolsRoute: ToolsRoute,
   UploadsRoute: UploadsRoute,
